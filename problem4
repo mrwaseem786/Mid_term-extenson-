@@ -1,0 +1,61 @@
+
+
+int main() {
+    Name* nameArray[3];
+     nameArray[0] = new Name{"Certified", 'F', "programmer"};
+    nameArray[1] = new TitledName{"Mr.", "Certified", 'F', "Programmer"};
+     nameArray[2] = new FullName{"Ms.", "Certified", 'F', "Programmer", "Failed"};
+      for (int i{}; i < 3; i++) {
+        nameArray[i]->print();
+    }
+     return 0;
+}       
+               /*in fourth line of main Creates an array containing three pointers.
+                All three pointers are of type Name*.
+                These pointers can store the addresses of Name objects and objects of classes derived from Name.*/
+
+               /* fifth line of main Creates an object of the Name class.
+               Stores its address in nameArray[0].
+               Initializes its first name, middle initial, and last name*/
+
+               /*six line of main Creates an object of the TitledName class.
+               Stores its address in nameArray[1].
+                TitledName inherits from Name.
+                It contains an additional title, Mr..*/
+
+
+              /* seventh line of Creates an object of the FullName class.
+               Stores its address in nameArray[2].
+                FullName inherits from TitledName.
+               It contains an additional status, Failed.*/
+
+               /* the loop execute three time 
+               The print() function is called through a base-class pointer (Name*).   */
+
+
+
+               /* Explanation of output:
+               Assuming all three classes have their own print() functions, the output is:
+               Certified F programmer
+              Certified F Programmer
+               Certified F Programmer     */
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
