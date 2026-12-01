@@ -1,0 +1,51 @@
+/*The logical issue is that the program uses a base-class pointer (Name*) to access objects of derived classes, but the print() function is not virtual.
+
+As a result, when you write:
+nameArray[i]->print();
+
+
+C++ calls Name::print() for all three objects.
+
+Consequently, the titles Mr. and Ms. and the status Failed are not displayed.*/
+
+
+
+Corrected program
+int main() {
+
+    Name* nameArray[3];
+
+    nameArray[0] = new Name{"Certified", 'F', "programmer"};
+
+    TitledName* obj1 = new TitledName{"Mr.", "Certified", 'F', "Programmer"};
+    nameArray[1] = obj1;
+
+    FullName* obj2 = new FullName{"Ms.", "Certified", 'F', "Programmer", "Failed"};
+    nameArray[2] = obj2;
+
+    nameArray[0]->print();
+    obj1->print();
+    obj2->print();
+
+    delete nameArray[0];
+    delete nameArray[1];
+    delete nameArray[2];
+
+    return 0;
+}                           
+
+/* now output is :
+Certified F programmer
+Mr. Certified F Programmer
+Ms. Certified F Programmer Failed*/
+
+
+/*  Explaination:
+nameArray[0] calls the Name class function.
+obj1 is a TitledName*, so it calls TitledName::print().
+obj2 is a FullName*, so it calls FullName::print().*/
+
+
+
+
+
